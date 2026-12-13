@@ -59,4 +59,17 @@ express-session の Cookie は httpOnly: true、sameSite: 'lax'。秘密鍵は�
 ・採用／修正／不採用：採用
 ・学んだこと：JSXとJavaScriptの関数の引数の引き渡し方の違い
 
+## B-1 server/db.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書2章、db.js
+・プロンプト（要約）：基本設計書の２章とPROJECT_RULESをもとに、db.js にテーブル作成処理（CREATE TABLE IF NOT EXISTS）を書いてください
+・自分で確認したこと：テーブル定義通りか　→ OK
+・採用／修正／不採用：採用
+・学んだこと：参照される側（親テーブル）を先に作り、外部キーを持つ側（子テーブル）を後から作る必要がある
 
+## B-1 server/seed.js
+・渡したコンテキスト：PROJECT_RULES.md、サンプルデータ・結合テスト・書式の 1章
+・プロンプト（要約）：下記内容に従って、ai-dev-practice/server/seed.jsを作ってください。
+パスワードのハッシュ化は後で実装するため、ここでは仮の文字列でよい
+・自分で確認したこと：プレースホルダ、サンプルデータの内容通りか、テーブル削除の順番、入力チェック　→ OK
+・採用／修正／不採用：採用
+・学んだこと：getUTCMonth()は1月が0なので、+1する。
