@@ -73,3 +73,79 @@ express-session の Cookie は httpOnly: true、sameSite: 'lax'。秘密鍵は�
 ・自分で確認したこと：プレースホルダ、サンプルデータの内容通りか、テーブル削除の順番、入力チェック　→ OK
 ・採用／修正／不採用：採用
 ・学んだこと：getUTCMonth()は1月が0なので、+1する。
+
+## B-2 server/routes/categories.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書3章、index.js
+・プロンプト（要約）：基本設計書3章をもとにai-dev-practice/server/routesにGET /api/categoriesを実装したファイルを作ってください。
+権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+・自分で確認したこと：ルート、SQL文、API疎通確認 →　OK
+・採用／修正／不採用：採用
+・学んだこと：APIルーターは、他のルートを邪魔しないよう、共通ミドルウェアの後・エラーハンドラの前に置くのが基本形。順番が大事。
+
+## B-2 server/routes/items.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書3章、index.js
+・プロンプト（要約）：基本設計書3章をもとにai-dev-practice/server/routesにGET /api/itemsを実装したファイルを作ってください。
+検索、権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+・自分で確認したこと：ルート、SQL文、API疎通確認 →　OK
+・採用／修正／不採用：採用
+・学んだこと：元のテーブル名を先に書き、そのあとに別名を続けるとテーブルを別名で呼ぶことができる。
+
+## B-2 server/routes/items.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書3章、index.js
+・プロンプト（要約）：基本設計書3章をもとにai-dev-practice/server/routesにGET /api/items/:idを実装したファイルを作ってください。
+権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+・自分で確認したこと：ルート、SQL文、プレースホルダ、API疎通確認　→　OK　／　API のエラー応答　→　NG（修正を指示）
+・採用／修正／不採用：修正して採用
+・学んだこと： LIMITは、結果を最大で何行（何件）まで取り出すか」を制限する命令
+
+## B-2 server/routes/items.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書1,2章、items.js、index.js
+・プロンプト（要約）：基本設計書、詳細設計書1,2章をもとにitems.jsにPOST /api/itemsを実装してください。
+検索、権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+・自分で確認したこと：SQL文、プレースホルダ、エラー処理、入力チェック  →　OK
+・採用／修正／不採用：採用
+・学んだこと：.test() は、文字列が正規表現（ルール）に当てはまるかどうかを、true / false で判定するメソッド
+
+## B-2 server/routes/items.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書1,2章、items.js、index.js、db.js
+・プロンプト（要約）：基本設計書、詳細設計書1,2章をもとにitems.jsにPUT /api/items/:idを実装してください。今すでに書いてあるコードは維持したままにしてください。
+検索、権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+・自分で確認したこと：SQL文、プレースホルダ、エラー処理、入力チェック →　OK
+・採用／修正／不採用：採用
+・学んだこと：POSTとPUTのコードは共通する処理がいくつもある。
+
+## B-2 server/routes/items.js
+・渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書1,2章、items.js、index.js、db.js
+・プロンプト（要約）：基本設計書、詳細設計書1,2章をもとにitems.jsにDELETE /api/items/:id を実装してください。今すでに書いてあるコードは維持したままにしてください。
+検索、権限チェックはまだ実装しなくてよいです
+共通エラーハンドラはindex.jsにあります
+成功時は204を返してください
+・自分で確認したこと：SQL文、プレースホルダ、エラー処理、入力チェック →　OK
+・採用／修正／不採用：採用
+・学んだこと：成功時ステータス204は、レスポンスボディを返さないので.json()は使わず、.send()で空レスポンスを返す。
+
+## B-2 server/routes/items.js、index.js、errors.js
+・渡したコンテキスト：PROJECT_RULES.md、詳細設計書1,2章、items.js、index.js
+・プロンプト（要約）：入力チェックとエラー応答の共通化（例：AppError クラスとエラーハンドラ）を 提案してください
+・自分で確認したこと：入力チェック、エラー処理 →　OK
+・採用／修正／不採用：採用
+・学んだこと：クラスはオブジェクトを作るための関数みたいなもの
+
+## B-2 server/test/items.test.js
+・渡したコンテキスト：items.js、index.js、errors.js、test-cases.md
+・プロンプト（要約）：ai-dev-practice/docs/test-cases.mdに API テストケース一覧を作りました。
+GET /api/categories・GET /api/items（検索なし。retired を除く全件）・GET /api/items/:id・POST・PUT・DELETE /api/items/:idをitems.jsに実装したのでテストをしたいです。
+このケースでserver/test/にテストを書いてください。足りないケースがあれば提案してください。
+・自分で確認したこと：テストケース →　NG（修正を指示）
+・採用／修正／不採用：修正して採用
+・学んだこと：設計書をよく読んで、どのようなケースがあるかを考え、テストケースの一覧をつくる。
+
+
+
+
+
