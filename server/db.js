@@ -2,7 +2,9 @@ import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
 // データベースファイルのパスを指定（server/database.db）
-const dbPath = path.join(import.meta.dirname, 'database.db');
+// 環境変数 DB_PATH があればそれを使い、なければ従来の database.db を使う
+const dbPath =
+  process.env.DB_PATH || path.join(import.meta.dirname, 'database.db');
 
 // データベース接続の初期化
 export const db = new DatabaseSync(dbPath);

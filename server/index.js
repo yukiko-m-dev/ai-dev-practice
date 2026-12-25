@@ -1,6 +1,9 @@
 import express from 'express';
 import session from 'express-session';
 import './db.js';
+import { AppError } from './errors.js';
+import categoriesRouter from './routes/categories.js';
+import itemsRouter from './routes/items.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -36,22 +39,41 @@ app.get('/api/health', (req, res) => {
 });
 
 // --- ここに今後ルーティングやAPIを追加していきます ---
+app.use('/api/categories', categoriesRouter);
+app.use('/api/items', itemsRouter);
 
 // 4. 共通エラーハンドラ（すべてのルーティングの「最後」に記述）
 app.use((err, req, res, next) => {
+  if (err instanceof AppError) {
+    const errorBody = {
+      code: err.code,
+      message: err.message,
+    };
+    if (err.details) {
+      errorBody.details = err.details;
+    }
+    return res.status(err.status).json({ error: errorBody });
+  }
+
   //詳細なエラー内容はサーバーのコンソールだけに記録する
   console.error('--- INTERNAL_ERROR ---');
   console.error(err.stack); // サーバーのコンソールにエラーログを出力
 
   //クライアントには決まったフォーマットで返す
   res.status(500).json({
-    error: 'INTERNAL_ERROR',
-    message: 'サーバーでエラーが発生しました',
+    error: {
+      code: 'INTERNAL_ERROR',
+      message: 'サーバーでエラーが発生しました',
+    },
   });
 });
 
 
-// 5. サーバー起動
-app.listen(PORT, () => {
-  console.log(`サーバーが起動しました: http://localhost:${PORT}`);
-});
+// 5. サーバー起動（直接実行されたときのみ起動し、テストからは app を import できるようにする）
+if (import.meta.main) {
+  app.listen(PORT, () => {
+    console.log(`サーバーが起動しました: http://localhost:${PORT}`);
+  });
+}
+
+export { app };
