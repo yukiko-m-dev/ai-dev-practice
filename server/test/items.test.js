@@ -269,10 +269,11 @@ describe('備品 API テスト（docs/test-cases.md 準拠）', () => {
     const res = await request('/api/items');
 
     assert.equal(res.status, 200);
-    assert.ok(Array.isArray(res.body));
-    assert.equal(res.body.some((item) => item.status === 'retired'), false);
-    assert.equal(res.body.some((item) => item.code === 'TST-0010'), true);
-    assert.equal(res.body.some((item) => item.code === 'TST-0011'), false);
+    assert.ok(Array.isArray(res.body.items));
+    assert.equal(res.body.total, res.body.items.length);
+    assert.equal(res.body.items.some((item) => item.status === 'retired'), false);
+    assert.equal(res.body.items.some((item) => item.code === 'TST-0010'), true);
+    assert.equal(res.body.items.some((item) => item.code === 'TST-0011'), false);
   });
 
   it('No.11 GET /api/items/:id（正常・貸出可）: 200 と loan が null の詳細を返す', async () => {
