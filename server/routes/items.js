@@ -88,8 +88,23 @@ function findItemSummaryById(id) {
     .get(id);
 }
 
-// GET /api/items: 備品一覧（検索なし、retired を除く全件）を取得する
+// GET /api/items: 備品一覧・キーワード検索（retired を除く）を取得する
 router.get('/', (req, res) => {
+  const rawKeyword = typeof req.query.keyword === 'string' ? req.query.keyword : '';
+  const trimmedKeyword = rawKeyword.trim();
+
+  const conditions = ['i.status != ?'];
+  const params = ['retired'];
+
+  if (trimmedKeyword) {
+    const escapedKeyword = trimmedKeyword.replace(/[\\%_]/g, '\\$&');
+    const likePattern = `%${escapedKeyword}%`;
+    conditions.push("(i.name LIKE ? ESCAPE '\\' OR i.code LIKE ? ESCAPE '\\')");
+    params.push(likePattern, likePattern);
+  }
+
+  const whereClause = conditions.join(' AND ');
+
   const items = db
     .prepare(
       `SELECT
@@ -102,12 +117,15 @@ router.get('/', (req, res) => {
          i.note
        FROM items i
        INNER JOIN categories c ON i.category_id = c.id
-       WHERE i.status != ?
+       WHERE ${whereClause}
        ORDER BY i.id ASC`
     )
-    .all('retired');
+    .all(...params);
 
-  res.json(items);
+  res.status(200).json({
+    items,
+    total: items.length,
+  });
 });
 
 // GET /api/items/:id: 備品詳細（貸出中なら借りている社員名と返却予定日を含む）を取得する
